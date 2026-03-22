@@ -177,6 +177,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { startSession, getSessionList ,getSessionDetail} from '../api/frontend'
+import { API_BASE_URL } from '../api/request'
 import { ChatRound, Clock, DeleteFilled } from '@element-plus/icons-vue'
 // 流式请求
 import { fetchEventSource } from '@microsoft/fetch-event-source'
@@ -357,7 +358,11 @@ const startAIResponse = (sessionId,userMessage) => {
     const ctrl = new AbortController()
     console.log('开始调用流式接口, sessionId:', String(sessionId), 'userMessage:', userMessage)
     
-    fetchEventSource(`/api/psychological-chat/stream`, {
+    // 流式接口完整URL - 生产环境需要完整地址
+    const streamUrl = `${API_BASE_URL}/api/psychological-chat/stream`
+    console.log('流式接口URL:', streamUrl)
+    
+    fetchEventSource(streamUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

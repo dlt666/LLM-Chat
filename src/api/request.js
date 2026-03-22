@@ -1,8 +1,12 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 
+// API 基础地址 - 生产环境使用完整URL，开发环境使用代理
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || ''
+
 // 创建 axios 实例
 const service = axios.create({
+    baseURL: API_BASE_URL, // 设置基础URL
     timeout: 30000, // 请求超时时间 30 秒
     headers: {
         'Content-Type': 'application/json'
